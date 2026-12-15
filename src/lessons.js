@@ -23,11 +23,15 @@ export const LESSONS = [
   {
     id: 'arm',
     title: { en: 'Robot arm', zh: '机械臂' },
+    long: { en: 'Reach for the ball', zh: '去够那个球' },
+    load: () => import('./lessons/arm.js'),
     blurb: { en: 'Forward and inverse kinematics, with a ball the arm chases.', zh: '正运动学和逆运动学，手臂追着小球跑。' },
   },
   {
     id: 'rl',
     title: { en: 'AI balance', zh: 'AI 平衡' },
+    long: { en: 'Teach the AI to balance', zh: '教 AI 学会平衡' },
+    load: () => import('./lessons/rl.js'),
     blurb: { en: 'Train a cart-pole AI live in your browser, then test it with noise and delay.', zh: '在浏览器里实时训练倒立摆 AI，并用噪声和延迟测试它。' },
   },
   {

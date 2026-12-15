@@ -157,5 +157,12 @@ textarea.code {
   .dock { grid-auto-flow: row; }
   .dock > * + * { border-left: 0; border-top: 1px solid var(--line); }
   #engine { display: none; }
+  .readout { top: auto; bottom: 10px; }
+  .hint { display: none; }
+  .float .btn { padding: 7px 11px; font-size: 14px; }
+}
+@media (max-width: 520px) {
+  .logo span { display: none; }
+  #topbar { padding: 6px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

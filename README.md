@@ -10,8 +10,8 @@
 |---|--------|------|--------|
 | 1 | Playground: bodies, joints, MJCF, gravity, contacts | 物理游乐场 | ✅ |
 | 2 | PID control: hold an arm against gravity | PID 控制 | ✅ |
-| 3 | Robot arm: forward and inverse kinematics | 机械臂 | planned |
-| 4 | AI balance: train a cart-pole policy in the browser | AI 平衡 | planned |
+| 3 | Robot arm: forward and inverse kinematics, the Jacobian | 机械臂 | ✅ |
+| 4 | AI balance: train a cart-pole policy in the browser (ARS, Web Worker) | AI 平衡 | ✅ |
 | 5 | Hardware lab: virtual board, servos, sensors | 硬件实验室 | planned |
 | 6 | AI on hardware: loop rate, noise, servo lag | AI 上硬件 | planned |
 | 7 | Next steps | 下一步 | planned |
@@ -21,7 +21,7 @@
 ```sh
 npm install
 npm run dev      # open the printed http://localhost:5173 URL
-npm test         # compiles and steps every bundled MuJoCo model
+npm test         # compiles every model, checks IK and that the AI can learn
 npm run build    # static site in dist/
 ```
 
