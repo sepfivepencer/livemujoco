@@ -37,16 +37,21 @@ export const LESSONS = [
   {
     id: 'hardware',
     title: { en: 'Hardware lab', zh: '硬件实验室' },
+    long: { en: 'Wire your first robot', zh: '连接你的第一个机器人' },
+    load: () => import('./lessons/hardware.js'),
     blurb: { en: 'A virtual board with servos, a knob, a distance sensor, an IMU and an LED, wired to a 3D robot.', zh: '虚拟开发板，带舵机、旋钮、距离传感器、IMU 和 LED，连接到 3D 机器人。' },
   },
   {
     id: 'ai-hardware',
     title: { en: 'AI on hardware', zh: 'AI 上硬件' },
+    long: { en: 'Put the AI on the board', zh: '把 AI 放到开发板上' },
+    load: () => import('./lessons/aihw.js'),
     blurb: { en: 'Run your trained AI on the virtual board with real loop rates, noise and servo lag.', zh: '让训练好的 AI 跑在虚拟开发板上：真实的循环频率、噪声和舵机延迟。' },
   },
   {
     id: 'next',
     title: { en: 'Next steps', zh: '下一步' },
+    load: () => import('./lessons/next.js'),
     blurb: { en: 'Real kits, MuJoCo Menagerie robots, Python and Gymnasium, LeRobot, ROS 2.', zh: '真实套件、MuJoCo Menagerie 机器人、Python 和 Gymnasium、LeRobot、ROS 2。' },
   },
 ];

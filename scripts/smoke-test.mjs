@@ -7,6 +7,8 @@ import { PID_ARM_XML } from '../src/models/pid.js';
 import { ARM_XML } from '../src/models/arm.js';
 import { ArmIK } from '../src/ik.js';
 import { CARTPOLE_XML, CartPoleTask, ARS } from '../src/rl/cartpole.js';
+import { HW_XML } from '../src/models/hardware.js';
+import { TWIN_XML } from '../src/models/twin.js';
 
 const mj = await loadMujoco();
 let failed = 0;
@@ -14,7 +16,7 @@ const check = (name, fn) => {
   try { console.log(`ok   ${name.padEnd(18)} ${fn() ?? ''}`); } catch (e) { failed++; console.error(`FAIL ${name}: ${e.message || e}`); }
 };
 
-const models = [...PRESETS.map((p) => [p.id, p.xml]), ['pid-arm', PID_ARM_XML], ['arm', ARM_XML], ['cartpole', CARTPOLE_XML]];
+const models = [...PRESETS.map((p) => [p.id, p.xml]), ['pid-arm', PID_ARM_XML], ['arm', ARM_XML], ['cartpole', CARTPOLE_XML], ['hardware', HW_XML], ['twin', TWIN_XML]];
 for (const [name, xml] of models) {
   check(name, () => {
     const m = mj.MjModel.from_xml_string(xml);
