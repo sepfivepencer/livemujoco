@@ -84,7 +84,7 @@ export class Chart {
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, w, h);
     let tmax = -Infinity, lo = Infinity, hi = -Infinity;
-    for (const s of this.series) for (const [tt, v] of s.pts) { tmax = Math.max(tmax, tt); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    for (const s of this.series) for (const [tt, v] of s.pts) { if (!Number.isFinite(v)) continue; tmax = Math.max(tmax, tt); lo = Math.min(lo, v); hi = Math.max(hi, v); }
     if (!isFinite(tmax)) return;
     if (this.fixed[0] != null) lo = this.fixed[0];
     if (this.fixed[1] != null) hi = this.fixed[1];
@@ -108,7 +108,12 @@ export class Chart {
       g.lineWidth = s.width ?? 2;
       g.setLineDash(s.dash ?? []);
       g.beginPath();
-      s.pts.forEach(([tt, v], i) => (i ? g.lineTo(X(tt), Y(v)) : g.moveTo(X(tt), Y(v))));
+      let pen = false;
+      for (const [tt, v] of s.pts) {
+        if (!Number.isFinite(v)) { pen = false; continue; }
+        if (pen) g.lineTo(X(tt), Y(v)); else g.moveTo(X(tt), Y(v));
+        pen = true;
+      }
       g.stroke();
     }
     g.setLineDash([]);

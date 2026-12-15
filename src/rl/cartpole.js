@@ -196,3 +196,20 @@ export class ARS {
     return { iter: this.iter, score: score / evalEpisodes, params: Float64Array.from(params) };
   }
 }
+
+// ---------- share the trained AI between lessons (saved in this browser) ----------
+const PKEY = 'livemujoco.policy';
+/** A linear policy trained with this exact setup, used until the learner trains their own. */
+export const DEFAULT_POLICY = { kind: 'linear', params: [0.55, 1.44, 0.2, 0.64, 0.02], score: 998, builtIn: true };
+
+export function savePolicy(kind, params, score) {
+  try { localStorage.setItem(PKEY, JSON.stringify({ kind, params: Array.from(params), score })); } catch { /* ignore */ }
+}
+
+export function loadPolicy() {
+  try {
+    const p = JSON.parse(localStorage.getItem(PKEY));
+    if (p && POLICIES[p.kind] && p.params?.length === POLICIES[p.kind].size) return p;
+  } catch { /* ignore */ }
+  return DEFAULT_POLICY;
+}

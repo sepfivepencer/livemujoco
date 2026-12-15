@@ -12,9 +12,9 @@
 | 2 | PID control: hold an arm against gravity | PID 控制 | ✅ |
 | 3 | Robot arm: forward and inverse kinematics, the Jacobian | 机械臂 | ✅ |
 | 4 | AI balance: train a cart-pole policy in the browser (ARS, Web Worker) | AI 平衡 | ✅ |
-| 5 | Hardware lab: virtual board, servos, sensors | 硬件实验室 | planned |
-| 6 | AI on hardware: loop rate, noise, servo lag | AI 上硬件 | planned |
-| 7 | Next steps | 下一步 | planned |
+| 5 | Hardware lab: virtual board, servos, knob, distance sensor, IMU, LED; write Arduino-style programs | 硬件实验室 | ✅ |
+| 6 | AI on hardware: loop rate, encoder resolution, compute time, motor lag, int8 | AI 上硬件 | ✅ |
+| 7 | Next steps: links, a real-hardware starter kit, MuJoCo in Python | 下一步 | ✅ |
 
 ## Run locally / 本地运行
 

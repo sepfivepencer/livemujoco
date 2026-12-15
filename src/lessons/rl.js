@@ -3,7 +3,7 @@ import { Sim } from '../sim.js';
 import { el, slider, learnCard, tryCard, Chart } from '../ui.js';
 import { t, pick, UI } from '../i18n.js';
 import { lessonFrame } from '../frame.js';
-import { CARTPOLE_XML, CartPoleTask, act, rng, POLICIES } from '../rl/cartpole.js';
+import { CARTPOLE_XML, CartPoleTask, act, rng, POLICIES, savePolicy } from '../rl/cartpole.js';
 
 const DEG = 180 / Math.PI;
 
@@ -93,7 +93,7 @@ function mount(main, { mj }) {
     kind: 'linear', params: new Float64Array(POLICIES.linear.size), trained: false, training: false,
     trainCond: { noise: 0, latency: 0, randomize: false }, delay: 120,
     testCond: { noise: 0, latency: 0, mass: 1 },
-    driver: 'ai', human: 0, fallenAt: -1, best: 0, falls: 0, iter: 0, score: 0,
+    driver: 'ai', human: 0, bestSaved: -1, fallenAt: -1, best: 0, falls: 0, iter: 0, score: 0,
   };
   const r = rng((Math.random() * 1e9) | 0);
   let task;
@@ -134,6 +134,7 @@ function mount(main, { mj }) {
   worker.onmessage = ({ data: msg }) => {
     if (msg.type === 'progress') {
       st.params = msg.params; st.trained = true; st.iter = msg.iter; st.score = msg.score;
+      if (msg.score >= 300 && msg.score > st.bestSaved) { st.bestSaved = msg.score; savePolicy(st.kind, msg.params, msg.score); }
       scoreChart.window = Math.max(20, msg.iter);
       scoreChart.push(msg.iter, msg.score);
       statusEl.textContent = s.status.replace('{i}', msg.iter).replace('{s}', Math.round(msg.score));
@@ -153,7 +154,7 @@ function mount(main, { mj }) {
   function newAI() {
     if (st.training) setTraining(false);
     worker.postMessage({ type: 'reset' });
-    st.params = new Float64Array(POLICIES[st.kind].size); st.trained = false; st.iter = 0;
+    st.params = new Float64Array(POLICIES[st.kind].size); st.trained = false; st.iter = 0; st.bestSaved = -1;
     scoreChart.clear(); scoreChart.window = 20;
     statusEl.textContent = s.notTrained;
     showBrain();
