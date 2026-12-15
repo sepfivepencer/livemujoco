@@ -350,7 +350,8 @@ export class Sim {
       const hit = hits.find((h) => h.object.userData.bodyId > 0);
       if (!hit) return;
       const b = hit.object.userData.bodyId;
-      if (this.model.body_mocapid[b] >= 0) return;
+      const mocap = this.model.body_mocapid[b];
+      if (mocap >= 0 && this.opts.dragMocap === false) return;
       const d = this.data;
       // grab point in the body frame: R^T (p - xpos)
       const R = d.xmat.subarray(9 * b, 9 * b + 9), x = d.xpos.subarray(3 * b, 3 * b + 3);
@@ -359,7 +360,8 @@ export class Sim {
       const normal = new THREE.Vector3();
       this.camera.getWorldDirection(normal);
       this.drag = {
-        body: b, local, target: hit.point.clone(), prev: null,
+        body: b, local, target: hit.point.clone(), prev: null, mocap,
+        offset: mocap >= 0 ? [x[0] - hit.point.x, x[1] - hit.point.y, x[2] - hit.point.z] : null,
         plane: new THREE.Plane().setFromNormalAndCoplanarPoint(normal, hit.point),
       };
       this.controls.enabled = false;
@@ -371,6 +373,7 @@ export class Sim {
       if (!this.drag) return;
       setNdc(e);
       ray.ray.intersectPlane(this.drag.plane, this.drag.target);
+      if (this.drag.mocap >= 0) this._applyDrag(); // move mocap bodies even when paused
     };
     this._onUp = () => {
       if (!this.drag) return;
@@ -395,6 +398,13 @@ export class Sim {
   _applyDrag() {
     if (!this.drag) return;
     const m = this.model, d = this.data, b = this.drag.body;
+    if (this.drag.mocap >= 0) {
+      // Mocap bodies are moved directly (they are "puppets" with no physics).
+      const t = this.drag.target, o = this.drag.offset;
+      d.mocap_pos.set([t.x + o[0], t.y + o[1], t.z + o[2]], 3 * this.drag.mocap);
+      this.opts.onMocapDrag?.(this.drag.mocap, d.mocap_pos.subarray(3 * this.drag.mocap, 3 * this.drag.mocap + 3));
+      return;
+    }
     const p = this._grabWorld();
     const dt = m.opt.timestep;
     const v = this.drag.prev ? p.map((pi, i) => (pi - this.drag.prev[i]) / dt) : [0, 0, 0];

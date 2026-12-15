@@ -41,7 +41,8 @@ export function pick(dict) {
 
 export const UI = {
   home: { en: 'Home', zh: '首页' },
-  loading: { en: 'Loading MuJoCo…', zh: '正在加载 MuJoCo…' },
+  loading: { en: 'Loading MuJoCo… (about 6 MB the first time)', zh: '正在加载 MuJoCo…（首次约 6 MB）' },
+  loadingShort: { en: 'Loading MuJoCo…', zh: '正在加载 MuJoCo…' },
   ready: { en: 'MuJoCo ready', zh: 'MuJoCo 已就绪' },
   failed: { en: 'MuJoCo failed to load', zh: 'MuJoCo 加载失败' },
   play: { en: 'Play', zh: '播放' },

@@ -89,7 +89,7 @@ export class Chart {
     if (this.fixed[0] != null) lo = this.fixed[0];
     if (this.fixed[1] != null) hi = this.fixed[1];
     if (hi - lo < 1e-6) { hi += 0.5; lo -= 0.5; }
-    const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+    if (this.fixed[0] == null || this.fixed[1] == null) { const pad = (hi - lo) * 0.08; lo -= pad; hi += pad; }
     const tmin = tmax - this.window;
     const X = (tt) => ((tt - tmin) / this.window) * w;
     const Y = (v) => h - 14 - ((v - lo) / (hi - lo)) * (h - 20);
@@ -100,8 +100,9 @@ export class Chart {
     g.lineWidth = 1;
     // zero line + labels
     if (lo < 0 && hi > 0) { g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(w, Y(0)); g.stroke(); }
-    g.fillText(hi.toFixed(2), 4, 12);
-    g.fillText(lo.toFixed(2), 4, h - 2);
+    const fmt = (v) => (Math.abs(hi - lo) >= 20 ? v.toFixed(0) : Math.abs(hi - lo) >= 2 ? v.toFixed(1) : v.toFixed(2));
+    g.fillText(fmt(hi), 4, 12);
+    g.fillText(fmt(lo), 4, h - 2);
     for (const s of this.series) {
       g.strokeStyle = s.color;
       g.lineWidth = s.width ?? 2;

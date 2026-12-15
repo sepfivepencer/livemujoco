@@ -14,7 +14,7 @@ let routeToken = 0;
 const enginePromise = getMujoco();
 function showEngineStatus(state) {
   engineEl.className = state;
-  engineEl.textContent = t(state === 'ok' ? UI.ready : state === 'err' ? UI.failed : UI.loading);
+  engineEl.textContent = t(state === 'ok' ? UI.ready : state === 'err' ? UI.failed : UI.loadingShort);
 }
 let engineState = 'loading';
 showEngineStatus(engineState);
